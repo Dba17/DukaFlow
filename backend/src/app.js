@@ -1,6 +1,8 @@
 
 import express from 'express'
 import cors from 'cors'
+import authRoutes from './routes/authRoutes.js'
+import businessRoutes from './routes/businessRoutes.js'
 
 const app = express()
 
@@ -9,7 +11,7 @@ app.use(cors({
   origin: process.env.CLIENT_URL || 'http://localhost:5173',
 }))
 
-app.use(express.json())
+app.use(express.json({ limit: '10kb' }))
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -20,7 +22,11 @@ app.get('/api/health', (req, res) => {
   })
 })
 
-// 404 handler
+// API routes
+app.use('/api/auth', authRoutes)
+app.use('/api/businesses', businessRoutes)
+
+// Handle unknown routes
 app.use((req, res) => {
   res.status(404).json({
     success: false,
