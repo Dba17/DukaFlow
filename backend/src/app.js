@@ -1,4 +1,4 @@
-
+import productRoutes from './routes/productRoutes.js'
 import express from 'express'
 import cors from 'cors'
 import authRoutes from './routes/authRoutes.js'
@@ -23,6 +23,7 @@ app.get('/api/health', (req, res) => {
 })
 
 // API routes
+app.use('/api/businesses/:businessId/products', productRoutes)
 app.use('/api/auth', authRoutes)
 app.use('/api/businesses', businessRoutes)
 
