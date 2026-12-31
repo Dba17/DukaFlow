@@ -1,11 +1,7 @@
+import Dashboard from './pages/Dashboard'
+
 function App() {
-  return (
-    <div className="min-h-screen flex items-center justify-center bg-slate-950">
-      <h1 className="text-4xl font-bold text-white">
-        Welcome to DukaFlow
-      </h1>
-    </div>
-  )
+  return <Dashboard />
 }
 
 export default App
