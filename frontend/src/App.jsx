@@ -1,4 +1,3 @@
-
 import {
   BrowserRouter,
   Routes,
@@ -12,6 +11,7 @@ import Login from './pages/Login'
 import Register from './pages/Register'
 import Businesses from './pages/Businesses'
 import Dashboard from './pages/Dashboard'
+import Products from './pages/Products'
 
 function ProtectedRoute() {
   const { isAuthenticated } = useAuth()
@@ -51,11 +51,11 @@ export default function App() {
 
           <Route element={<BusinessRoute />}>
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/products" element={<Products />} />
           </Route>
         </Route>
 
         <Route path="/" element={<Navigate to="/dashboard" replace />} />
-
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
